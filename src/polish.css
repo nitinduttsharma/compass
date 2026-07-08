@@ -1,0 +1,483 @@
+/* src/polish.css */
+/* v2.0.0 - Premium enterprise polish */
+
+/* ============================================ */
+/* CUSTOM SCROLLBARS */
+/* ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark, rgba(46, 53, 72, 0.6));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ============================================ */
+/* SMOOTH ANIMATIONS */
+/* ============================================ */
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-slide-in-right { animation: slideInRight 0.3s ease-out; }
+.animate-fade-in        { animation: fadeIn 0.3s ease-out; }
+.animate-scale-in       { animation: scaleIn 0.2s ease-out; }
+.animate-count-up       { animation: countUp 0.4s ease-out; }
+
+/* ============================================ */
+/* ENHANCED FOCUS STATES */
+/* ============================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-hex, #3b82f6);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* ============================================ */
+/* TAB CONTENT FADE TRANSITION */
+/* ============================================ */
+
+@keyframes tab-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: tab-fade-in 0.18s ease-out;
+}
+
+/* ============================================ */
+/* HOVER LIFT EFFECT */
+/* ============================================ */
+
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================ */
+/* GLASS MORPHISM */
+/* ============================================ */
+
+.glass-blur-sm  { backdrop-filter: blur(8px);  -webkit-backdrop-filter: blur(8px);  }
+.glass-blur-md  { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.glass-blur-lg  { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.glass-blur-xl  { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+
+/* ============================================ */
+/* TRANSITIONS */
+/* ============================================ */
+
+.transition-smooth        { transition: all 0.2s ease; }
+.transition-colors-smooth { transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+
+/* ============================================ */
+/* TYPOGRAPHY UTILITIES */
+/* ============================================ */
+
+.font-feature-settings-tabular {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================ */
+/* PAGE & LAYOUT */
+/* ============================================ */
+
+.page-container {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================ */
+/* SECTION DIVIDER */
+/* ============================================ */
+
+.section-divider {
+  height: 1px;
+  border: none;
+  background-color: currentColor;
+  opacity: 0.1;
+  margin: 0;
+}
+
+/* ============================================ */
+/* CHIP / PILL */
+/* ============================================ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* ============================================ */
+/* STAT CARD */
+/* ============================================ */
+
+.stat-card {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-card .stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ============================================ */
+/* PROGRESS BARS */
+/* ============================================ */
+
+.progress-bar-track {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================ */
+/* BADGES */
+/* ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ============================================ */
+/* CARD HEADER */
+/* ============================================ */
+
+.card-header {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* ============================================ */
+/* SURFACE */
+/* ============================================ */
+
+.surface {
+  background-color: var(--bg-root-light, #f8f9fc);
+}
+
+.dark .surface {
+  background-color: var(--bg-root-dark, #0f1117);
+}
+
+/* ============================================ */
+/* RING SPINNER */
+/* ============================================ */
+
+@keyframes spin-ring {
+  to { transform: rotate(360deg); }
+}
+
+.ring-spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2.5px solid rgba(148, 163, 184, 0.35);
+  border-top-color: currentColor;
+  animation: spin-ring 0.75s linear infinite;
+}
+
+/* ============================================ */
+/* LOADING BAR */
+/* ============================================ */
+
+@keyframes loading-bar {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.loading-bar-track {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 60%;
+  border-radius: 9999px;
+  animation: loading-bar 1.6s ease-in-out infinite;
+}
+
+/* ============================================ */
+/* SKELETON LOADING */
+/* ============================================ */
+
+@keyframes skeleton-loading {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-loading {
+  background: linear-gradient(
+    90deg,
+    rgba(203, 213, 225, 0.06) 25%,
+    rgba(203, 213, 225, 0.12) 50%,
+    rgba(203, 213, 225, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+/* ============================================ */
+/* SEMANTIC DESIGN TOKENS — CSS variable-backed utilities
+   Injected by ThemeContext on every dark/light toggle
+   ============================================ */
+
+/* Text */
+.t-primary   { color: var(--text-primary); }
+.t-secondary { color: var(--text-secondary); }
+.t-muted     { color: var(--text-muted); }
+
+/* Surfaces */
+.bg-surface   { background-color: var(--bg-surface); }
+.bg-elevated  { background-color: var(--bg-elevated); }
+.bg-root      { background-color: var(--bg-root); }
+
+/* Borders */
+.border-theme { border-color: var(--border-color); }
+
+/* Accent */
+.text-accent  { color: var(--accent-hex); }
+.bg-accent    { background-color: var(--accent-hex); }
+.border-accent { border-color: var(--accent-hex); }
+
+/* Consistent section-panel pattern */
+.section-panel {
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+/* Consistent card-row pattern */
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-elevated);
+  transition: background-color 0.15s ease;
+}
+
+.card-row:hover {
+  filter: brightness(1.05);
+}
+
+/* Vibrant mode: elevate opacity of muted text for readability */
+.vibrant-mode .t-secondary { color: var(--text-primary); opacity: 0.8; }
+.vibrant-mode .t-muted     { color: var(--text-primary); opacity: 0.6; }
+
+/* ============================================ */
+/* SELECTION STYLES */
+/* ============================================ */
+
+::selection      { background-color: rgba(59, 130, 246, 0.25); color: inherit; }
+::-moz-selection { background-color: rgba(59, 130, 246, 0.25); color: inherit; }
+
+/* ============================================ */
+/* UNIFORM FORM INPUT STYLING
+   Applied to every screen's inputs/selects for consistency
+   ============================================ */
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+  /* Type-safe minimum sizes for readability */
+  font-size: 0.875rem;   /* 14px — same across all screens */
+  line-height: 1.5;
+}
+
+/* Standardised focus ring colour using CSS accent var */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--accent-hex, 59, 130, 246), 0.15);
+}
+
+/* ============================================ */
+/* UNIFORM HEADING SIZES ACROSS SCREENS
+   ============================================ */
+
+/* Section / card title */
+.heading-sm {
+  font-size: 0.8125rem;    /* 13px */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+/* Screen/module title */
+.heading-md {
+  font-size: 1rem;         /* 16px */
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* Hero number / KPI value */
+.kpi-value {
+  font-size: 1.75rem;      /* 28px */
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================ */
+/* CONSISTENT INTERACTIVE CHIP / BADGE
+   ============================================ */
+
+.chip-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;    /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+/* Status dot inside chips */
+.chip-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ============================================ */
+/* CONSISTENT PERSON CARD HOVER STATES
+   ============================================ */
+
+.person-card {
+  transition: background-color 0.15s ease,
+              box-shadow 0.15s ease,
+              border-color 0.15s ease;
+}
+
+.person-card:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* ============================================ */
+/* CONTRAST HELPERS — ensure readability
+   ============================================ */
+
+/* Never use pure opacity-based dimming for text — use semantic colors */
+.text-readable {
+  color: var(--text-secondary);
+  opacity: 1;   /* override any global opacity */
+}
+
+/* ============================================ */
+/* PRINT STYLES */
+/* ============================================ */
+
+@media print {
+  .no-print { display: none !important; }
+}

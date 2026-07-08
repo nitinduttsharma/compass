@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "main-capability",
+  "description": "Main application capabilities including Gemini CLI",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:webview:allow-internal-toggle-devtools",
+    "shell:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "gemini",
+          "cmd": "gemini",
+          "args": true,
+          "sidecar": false
+        },
+        {
+          "name": "sh", 
+          "cmd": "sh",
+          "args": ["-c"],
+          "sidecar": false
+        }
+      ]
+    },
+    "shell:allow-open",
+    "sql:default",
+    "sql:allow-load",
+    "sql:allow-execute",
+    "sql:allow-select",
+    "store:default",
+    "fs:default"
+  ],
+  "platforms": ["macOS"]
+}

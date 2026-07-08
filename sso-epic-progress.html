@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSO Epic WI #754</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f5; color: #1a1a1a; font-size: 13px; line-height: 1.5; }
+
+    header { background: #1f1f2e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    header h1 { font-size: 15px; font-weight: 700; }
+    header .sub { font-size: 11px; opacity: 0.5; margin-top: 2px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; margin-right: 4px; }
+    .p-orange { background: #FC6D26; color: #fff; }
+    .p-green  { background: #1aaa55; color: #fff; }
+    .p-purple { background: #6B4FBB; color: #fff; }
+    .date { font-size: 11px; opacity: 0.4; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 18px 14px; }
+
+    /* STAT ROW */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 12px 14px; text-align: center; }
+    .stat .n { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+    .stat .l { font-size: 10px; color: #888; }
+
+    /* CARDS */
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+    .card h2 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #999; margin-bottom: 10px; }
+
+    /* ALERTS */
+    .alert { border-radius: 6px; padding: 9px 13px; margin-bottom: 10px; font-size: 12px; line-height: 1.6; display: flex; gap: 9px; align-items: flex-start; }
+    .a-red    { background: #fef2f2; border-left: 3px solid #ef4444; }
+    .a-yellow { background: #fffbeb; border-left: 3px solid #f59e0b; }
+    .a-blue   { background: #eff6ff; border-left: 3px solid #6B4FBB; }
+    .alert-icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+    /* SUB-EPIC ROWS */
+    .epic-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f4f4f5; font-size: 12px; }
+    .epic-row:last-child { border-bottom: none; }
+    .epic-status { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 1px; }
+    .s-done    { background: #d1fae5; }
+    .s-active  { background: #ffedd5; }
+    .s-blocked { background: #fee2e2; }
+    .s-future  { background: #f0f0f0; }
+    .epic-body { flex: 1; }
+    .epic-title { font-weight: 600; }
+    .epic-meta  { font-size: 11px; color: #888; margin-top: 2px; }
+    .epic-tag   { display: inline-block; background: #f0f0f0; border-radius: 3px; padding: 1px 5px; font-size: 10px; color: #555; margin-left: 6px; }
+    .tag-open   { background: #ffedd5; color: #9a3412; }
+    .tag-done   { background: #d1fae5; color: #065f46; }
+    .tag-block  { background: #fee2e2; color: #991b1b; }
+
+    /* GANTT */
+    .avail-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .avail-name { width: 44px; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .avail-bar { flex: 1; display: flex; height: 20px; border-radius: 4px; overflow: hidden; gap: 1px; }
+    .av  { background: #1aaa55; }
+    .oc  { background: #f59e0b; }
+    .ph  { background: #ef4444; }
+    .out { background: #9ca3af; }
+    .wk  { background: #e5e7eb; }
+    .avail-label { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; height: 100%; padding: 0 4px; white-space: nowrap; overflow: hidden; }
+    .wk-marks { display: flex; margin-left: 52px; margin-bottom: 2px; }
+    .wk-mark  { flex: 1; font-size: 9px; color: #bbb; border-left: 1px dashed #e5e7eb; padding-left: 2px; }
+
+    /* NITIN BOX */
+    .nitin-box { background: #eff6ff; border: 1px solid #c7d7f5; border-radius: 6px; padding: 10px 13px; font-size: 12px; line-height: 1.7; }
+    .nitin-box strong { color: #6B4FBB; }
+
+    /* LEGEND */
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 10px; color: #888; margin-top: 8px; }
+    .legend span { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    footer { text-align: center; font-size: 10px; color: #bbb; padding: 16px; }
+
+    @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="margin-bottom:4px;"><span class="pill p-orange">EPIC</span><span class="pill p-purple">WI #754</span><span class="pill p-green">LIVE</span></div>
+    <h1>SSO Authentication — Phase 1</h1>
+    <div class="sub">EA Ecosystems · DRI: Hari Singh · FY27Q1 Code Yellow</div>
+  </div>
+  <div class="date">Status: Apr 16 · Dashboard: Apr 22</div>
+</header>
+
+<div class="page">
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="n" style="color:#1aaa55;">7</div><div class="l">issues closed</div></div>
+    <div class="stat"><div class="n" style="color:#FC6D26;">3</div><div class="l">active open</div></div>
+    <div class="stat"><div class="n" style="color:#6B4FBB;">~55%</div><div class="l">milestones done</div></div>
+    <div class="stat"><div class="n" style="color:#ef4444;">7</div><div class="l">working days<br/>before May gap</div></div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alert a-red">
+    <span class="alert-icon">🚨</span>
+    <div><strong>Hari solo — unavailable May 2–18</strong> (12 working days — holidays + PTO + on-call). No other engineer on this. Both MRs (#11291 OpenSearch, #11292 Grafana) stall completely during that window. Effective delivery window: <strong>Apr 22–May 1 only</strong> (~7 working days), then resumes May 19.</div>
+  </div>
+  <div class="alert a-yellow">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Two active blockers Hari must resolve before May 2:</strong> OpenSearch MR #11291 needs terraform resource migration (previously Corey→Chuck handoff, now back to Hari). Grafana MR #11292 needs break glass procedure design before safe rollout — SSO removes basic auth page, needs Craig's input.</div>
+  </div>
+
+  <!-- SUB-EPIC STATUS -->
+  <div class="card">
+    <h2>Sub-Epic Status</h2>
+
+    <!-- COMPLETED CODING WORK -->
+    <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#1aaa55; margin-bottom:6px; margin-top:2px;">✅ Completed</div>
+
+    <div class="epic-row">
+      <div class="epic-status s-done">✅</div>
+      <div class="epic-body">
+        <div class="epic-title">Logging Cluster Upgrade <span class="epic-tag tag-done">SEPARATE EPIC · DONE</span></div>
+        <div class="epic-meta">Completed separately · Linked to #754 · Not a child issue — confirmed out of Phase 1 scope</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-done">✅</div>
+      <div class="epic-body">
+        <div class="epic-title">Okta Admin Setup · WI #9913 <span class="epic-tag tag-done">CLOSED</span></div>
+        <div class="epic-meta">Coding + config work — Nitin's contribution · Foundation for all SSO flows</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-done">✅</div>
+      <div class="epic-body">
+        <div class="epic-title">AMP Infrastructure — Cognito in test env <span class="epic-tag tag-done">CODED + VALIDATED</span></div>
+        <div class="epic-meta">Implementation code complete · Cognito user pool + groups + Lambda verified in test · From status note Apr 16</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-done">✅</div>
+      <div class="epic-body">
+        <div class="epic-title">OpenSearch: POC (#770) + Blueprint (#771) <span class="epic-tag tag-done">CLOSED</span></div>
+        <div class="epic-meta">Hari led both · Research, POC code, architecture design all complete</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-done">✅</div>
+      <div class="epic-body">
+        <div class="epic-title">Grafana: POC (#773) + Blueprint (#774) <span class="epic-tag tag-done">CLOSED</span></div>
+        <div class="epic-meta">Corey led both · All exit criteria checked · POC code + design complete</div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#FC6D26; margin-bottom:6px; margin-top:12px;">🔄 In Progress</div>
+
+    <div class="epic-row">
+      <div class="epic-status s-active">🔄</div>
+      <div class="epic-body">
+        <div class="epic-title">Common SSO Infrastructure (#960) <span class="epic-tag tag-open">OPEN</span></div>
+        <div class="epic-meta">Okta → Cognito → Lambda → IAM → Instrumentor · Test env coding done ✅ · instrumentor!7489 must merge before #772 or #775 can be E2E tested</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-blocked">⚠️</div>
+      <div class="epic-body">
+        <div class="epic-title">OpenSearch Implementation (#772) · MR #11291 <span class="epic-tag tag-block">BLOCKED</span></div>
+        <div class="epic-meta">Terraform resource migration needed · Handed back to Hari · Must resolve before May 2</div>
+      </div>
+    </div>
+
+    <div class="epic-row">
+      <div class="epic-status s-active">🔄</div>
+      <div class="epic-body">
+        <div class="epic-title">Grafana Implementation (#775) · MR #11292 <span class="epic-tag tag-open">STARTING</span></div>
+        <div class="epic-meta">Hari leading · Break glass procedure needs Craig input before prod rollout · High risk given May gap</div>
+      </div>
+    </div>
+
+    <!-- FUTURE -->
+    <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#9ca3af; margin-bottom:6px; margin-top:12px;">○ Future</div>
+
+    <div class="epic-row">
+      <div class="epic-status s-future">○</div>
+      <div class="epic-body">
+        <div class="epic-title">Ephemeral Access (#9922) <span class="epic-tag">FUTURE</span></div>
+        <div class="epic-meta">Time-limited access for dotcom engineers · Depends on #772 + #775 completing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVAILABILITY -->
+  <div class="card">
+    <h2>Hari Availability — Apr 20 to May 29 (Solo DRI)</h2>
+
+    <div class="wk-marks">
+      <div class="wk-mark" style="flex:5;">Apr 20</div>
+      <div class="wk-mark" style="flex:5;">Apr 27</div>
+      <div class="wk-mark" style="flex:5;">May 4</div>
+      <div class="wk-mark" style="flex:5;">May 11</div>
+      <div class="wk-mark" style="flex:5;">May 18</div>
+      <div class="wk-mark" style="flex:5;">May 25</div>
+    </div>
+
+    <div class="avail-row">
+      <div class="avail-name">Hari</div>
+      <div class="avail-bar">
+        <div class="av" style="flex:5;"><span class="avail-label">Active window</span></div>
+        <div class="oc" style="flex:1;"><span class="avail-label">OC</span></div>
+        <div class="av" style="flex:1;"></div>
+        <div class="ph" style="flex:1;"><span class="avail-label">PH</span></div>
+        <div class="av" style="flex:2;"></div>
+        <div class="out" style="flex:13;"><span class="avail-label">🚫 PTO + Holidays (May 2–18) — both MRs stall</span></div>
+        <div class="av" style="flex:8;"><span class="avail-label">Resumes May 19</span></div>
+      </div>
+    </div>
+
+    <div class="legend" style="margin-top:8px;">
+      <span><div class="dot" style="background:#1aaa55;"></div>Available</span>
+      <span><div class="dot" style="background:#f59e0b;"></div>On-call</span>
+      <span><div class="dot" style="background:#ef4444;"></div>Public Holiday</span>
+      <span><div class="dot" style="background:#9ca3af;"></div>PTO / Out</span>
+    </div>
+
+    <div class="alert a-red" style="margin-top:10px; margin-bottom:0;">
+      <span class="alert-icon">📌</span>
+      <div>With no one else on the epic, <strong>earliest realistic delivery is late May</strong> — assuming blockers (terraform + break glass) are resolved before May 2 and Hari picks up cleanly on May 19. Any slip now pushes to June.</div>
+    </div>
+  </div>
+
+  <!-- DIAGRAM → TASK → ISSUE MAPPING -->
+  <div class="card">
+    <h2>Architecture Diagram → 1:1 Task → GitLab Issue</h2>
+
+    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+      <thead>
+        <tr style="background:#f4f4f5;">
+          <th style="padding:7px 10px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#888; font-weight:700; width:130px;">Diagram Component</th>
+          <th style="padding:7px 10px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#888; font-weight:700; width:120px;">1:1 Task (Corey)</th>
+          <th style="padding:7px 10px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#888; font-weight:700;">GitLab Issue / MR</th>
+          <th style="padding:7px 10px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#888; font-weight:700; width:100px;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #f4f4f5;">
+          <td style="padding:8px 10px; font-weight:600;">Okta (IdP)</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Setup Cognito in test env between AMP and Okta"<br/>
+            "Repeat Cognito setup for pre-prod + prod"
+          </td>
+          <td style="padding:8px 10px;">WI #9913 — Setup Okta admin · <span style="color:#6B4FBB; font-size:11px; font-weight:600;">Nitin's work</span></td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-done">✅ Done</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5; background:#fafafa;">
+          <td style="padding:8px 10px; font-weight:600;">Cognito (AMP)</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Setup Cognito in test env between AMP and Okta"<br/>
+            "Repeat Cognito setup for pre-prod + prod"
+          </td>
+          <td style="padding:8px 10px;">WI #960 — Common SSO Infra · Cognito validated in test ✅ · prod config pending</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-open">🔄 Partial</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5;">
+          <td style="padding:8px 10px; font-weight:600;">admin_users</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Setup Cognito in test env between AMP and Okta"<br/>
+            "Another MR for AMP to add all components to pre-prod + prod"<br/>
+            "Repeat Cognito setup for pre-prod + prod"
+          </td>
+          <td style="padding:8px 10px;">WI #960 — Cognito Groups + Lambda + IAM · implicit in AMP/Okta flow</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-open">🔄 In progress</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5; background:#fafafa;">
+          <td style="padding:8px 10px; font-weight:600;">OpenSearch</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Will try to finish the MR for OpenSearch"<br/>
+            "Test the setup for OpenSearch"<br/>
+            "Merge the OpenSearch MR into Instrumentor (Monday)"
+          </td>
+          <td style="padding:8px 10px;">WI #772 — MR #11291 · terraform migration needed · Hari assigned</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-block">⚠️ Blocked</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5;">
+          <td style="padding:8px 10px; font-weight:600;">Grafana</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Do the MR for Grafana in test environment"<br/>
+            "Test the setup for Grafana"<br/>
+            "Merge the Grafana MR into Instrumentor (Monday)"
+          </td>
+          <td style="padding:8px 10px;">WI #775 — MR #11292 · break glass design needed before prod rollout</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-block">⚠️ Starting</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5; background:#fafafa;">
+          <td style="padding:8px 10px; font-weight:600;">Instrumentor</td>
+          <td style="padding:8px 10px; color:#555; font-size:11px;">
+            "Merge the OpenSearch and Grafana MRs into Instrumentor (early in the week i.e. Monday)"
+          </td>
+          <td style="padding:8px 10px;">instrumentor!7489 — must merge before E2E testing of #772 or #775</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-open">🔄 Open</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f4f4f5;">
+          <td style="padding:8px 10px; font-weight:600;">Logging Cluster</td>
+          <td style="padding:8px 10px; color:#aaa; font-size:11px; font-style:italic;">Not in 1:1 notes</td>
+          <td style="padding:8px 10px;">Separate epic — complete, linked to #754 · not in Phase 1 scope</td>
+          <td style="padding:8px 10px;"><span class="epic-tag tag-done">✅ Done</span></td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:8px 10px; font-weight:600;">Tenant-model-schema</td>
+          <td style="padding:8px 10px; color:#aaa; font-size:11px; font-style:italic;">Not in 1:1 notes</td>
+          <td style="padding:8px 10px;">Not in any child issue · likely future phase — needs scope clarification</td>
+          <td style="padding:8px 10px;"><span class="epic-tag">❓ Unclear</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert a-yellow" style="margin-top:10px; margin-bottom:0;">
+      <span class="alert-icon">💡</span>
+      <div>Tasks <strong>h (docs), i (comms), k (UAT)</strong> from the 1:1 notes don't map to a specific diagram component — they are cross-cutting. UAT (k) covers all components end-to-end and is Craig's exit gate per the Spike issue.</div>
+    </div>
+  </div>
+
+  <!-- NITIN'S CONTRIBUTIONS -->
+  <div class="card">
+    <h2>Your Contributions (Nitin) — Formally Recorded in GitLab</h2>
+    <div class="nitin-box">
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+          <strong>#2420 CLOSED ✅</strong><br/>
+          Evaluate Switchboard SSO as solution for shared credentials<br/>
+          <span style="font-size:11px; color:#555;">Early evaluation that shaped the technical direction of Phase 1</span>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <strong>#9913 CLOSED ✅</strong><br/>
+          Setup Okta admin for Grafana and OpenSearch<br/>
+          <span style="font-size:11px; color:#555;">Foundational setup that unblocked the implementation phase</span>
+        </div>
+      </div>
+      <div style="margin-top:8px; font-size:11px; color:#6B4FBB;">
+        📌 Tag both as <strong>Important</strong> in OneNote — strategic + operational contribution to a Code Yellow epic, formally assigned to you in GitLab.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>WI #754 · EA Ecosystems · Data from GitLab GraphQL · Apr 22, 2026</footer>
+
+</body>
+</html>
